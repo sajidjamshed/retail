@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Hyper Star Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">HyperStar</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product.html">Beverages</a>
+    <a href="#">Snacks</a>
+    <a href="#">Dairy</a>
+    <a href="#">Frozen Foods</a>
+    <a href="#">Household</a>
+    <a href="checkout.html" class="cart-btn">
+      <i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">2</span>
+    </a>
+  </nav>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">Home</a> &gt; 
+    <span>Shopping Cart</span>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<main class="cart-container">
+  <div class="cart-content">
+    <!-- Cart Items -->
+    <div class="cart-items-section">
+      <h1><i class="fas fa-shopping-cart"></i> Your Shopping Cart</h1>
+      <p class="cart-message">You have <span id="item-count">2</span> items in your cart</p>
+      
+      <div class="cart-items">
+        <!-- Cart Item 1 -->
+        <div class="cart-item" data-id="1">
+          <div class="cart-item-image">
+            <img src="https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Fruit Juice">
+          </div>
+          <div class="cart-item-details">
+            <h3>Premium Fruit Juice</h3>
+            <p class="item-description">100% natural fruit juice with no added sugar</p>
+            <p class="item-flavor">Flavor: Orange</p>
+            <div class="item-stock">In Stock</div>
+            <div class="item-actions">
+              <button class="remove-btn" onclick="removeItem(1)">
+                <i class="fas fa-trash"></i> Remove
+              </button>
+              <button class="wishlist-btn" onclick="moveToWishlist(1)">
+                <i class="far fa-heart"></i> Save for later
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-price">
+            <div class="price-info">
+              <span class="price">$5.00</span>
+              <span class="original-price">$6.50</span>
+            </div>
+            <div class="quantity-control">
+              <button class="qty-btn minus" onclick="updateQuantity(1, -1)">-</button>
+              <input type="number" class="qty-input" value="2" min="1" max="10" data-id="1">
+              <button class="qty-btn plus" onclick="updateQuantity(1, 1)">+</button>
+            </div>
+            <div class="item-total">
+              Total: <span class="total-price">$10.00</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cart Item 2 -->
+        <div class="cart-item" data-id="2">
+          <div class="cart-item-image">
+            <img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Potato Chips">
+          </div>
+          <div class="cart-item-details">
+            <h3>Potato Chips</h3>
+            <p class="item-description">Classic salted potato chips, crispy and delicious</p>
+            <p class="item-flavor">Size: Family Pack</p>
+            <div class="item-stock">In Stock</div>
+            <div class="item-actions">
+              <button class="remove-btn" onclick="removeItem(2)">
+                <i class="fas fa-trash"></i> Remove
+              </button>
+              <button class="wishlist-btn" onclick="moveToWishlist(2)">
+                <i class="far fa-heart"></i> Save for later
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-price">
+            <div class="price-info">
+              <span class="price">$2.00</span>
+            </div>
+            <div class="quantity-control">
+              <button class="qty-btn minus" onclick="updateQuantity(2, -1)">-</button>
+              <input type="number" class="qty-input" value="1" min="1" max="10" data-id="2">
+              <button class="qty-btn plus" onclick="updateQuantity(2, 1)">+</button>
+            </div>
+            <div class="item-total">
+              Total: <span class="total-price">$2.00</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cart Item 3 -->
+        <div class="cart-item" data-id="3">
+          <div class="cart-item-image">
+            <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Snack Pack">
+          </div>
+          <div class="cart-item-details">
+            <h3>Snack Pack</h3>
+            <p class="item-description">Mixed nuts and dried fruits for on-the-go snacking</p>
+            <p class="item-flavor">Mix: Tropical</p>
+            <div class="item-stock low-stock">Only 3 left</div>
+            <div class="item-actions">
+              <button class="remove-btn" onclick="removeItem(3)">
+                <i class="fas fa-trash"></i> Remove
+              </button>
+              <button class="wishlist-btn" onclick="moveToWishlist(3)">
+                <i class="far fa-heart"></i> Save for later
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-price">
+            <div class="price-info">
+              <span class="price">$3.00</span>
+            </div>
+            <div class="quantity-control">
+              <button class="qty-btn minus" onclick="updateQuantity(3, -1)">-</button>
+              <input type="number" class="qty-input" value="1" min="1" max="3" data-id="3">
+              <button class="qty-btn plus" onclick="updateQuantity(3, 1)">+</button>
+            </div>
+            <div class="item-total">
+              Total: <span class="total-price">$3.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Cart Actions -->
+      <div class="cart-actions">
+        <a href="product.html" class="continue-shopping">
+          <i class="fas fa-arrow-left"></i> Continue Shopping
+        </a>
+        <button class="clear-cart-btn" onclick="clearCart()">
+          <i class="fas fa-trash-alt"></i> Clear Cart
+        </button>
+      </div>
+      
+      <!-- Saved for Later -->
+      <div class="saved-items">
+        <h3><i class="far fa-heart"></i> Saved for Later (1 item)</h3>
+        <div class="saved-item">
+          <div class="saved-item-image">
+            <img src="https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Soft Drink">
+          </div>
+          <div class="saved-item-details">
+            <h4>Soft Drink</h4>
+            <p>Refreshing carbonated beverage in assorted flavors</p>
+            <p class="saved-price">$1.50</p>
+          </div>
+          <div class="saved-item-actions">
+            <button class="move-to-cart-btn" onclick="moveToCart(4)">
+              <i class="fas fa-cart-plus"></i> Move to Cart
+            </button>
+            <button class="remove-saved-btn" onclick="removeSaved(4)">
+              <i class="fas fa-times"></i> Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <h2><i class="fas fa-receipt"></i> Order Summary</h2>
+      
+      <div class="summary-details">
+        <div class="summary-row">
+          <span>Subtotal (3 items)</span>
+          <span id="subtotal">$15.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="shipping">$5.00</span>
+        </div>
+        <div class="summary-row discount-row">
+          <span>Discount</span>
+          <span id="discount">-$3.00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span><strong>Total</strong></span>
+          <span><strong id="total-amount">$17.00</strong></span>
+        </div>
+      </div>
+      
+      <!-- Promo Code -->
+      <div class="promo-code">
+        <h3><i class="fas fa-tag"></i> Have a Promo Code?</h3>
+        <div class="promo-input">
+          <input type="text" id="promo-code" placeholder="Enter promo code">
+          <button class="apply-btn" onclick="applyPromoCode()">Apply</button>
+        </div>
+        <p class="promo-hint">Try: HYPERSTAR10 for 10% off</p>
+        <div class="applied-promo" id="applied-promo" style="display: none;">
+          <span id="promo-text"></span>
+          <button class="remove-promo-btn" onclick="removePromoCode()"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+      
+      <!-- Checkout Button -->
+      <button class="checkout-btn" onclick="proceedToCheckout()">
+        <i class="fas fa-lock"></i> Proceed to Checkout
+      </button>
+      
+      <!-- Payment Methods -->
+      <div class="payment-methods">
+        <h3>We Accept:</h3>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-amex"></i>
+          <i class="fab fa-cc-paypal"></i>
+          <i class="fab fa-apple-pay"></i>
+        </div>
+      </div>
+      
+      <!-- Security Info -->
+      <div class="security-info">
+        <p><i class="fas fa-shield-alt"></i> Secure checkout with 256-bit SSL encryption</p>
+        <p><i class="fas fa-undo"></i> 30-Day Money Back Guarantee</p>
+        <p><i class="fas fa-headset"></i> 24/7 Customer Support</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Hyper Star Store</h3>
+      <p>Your trusted online supermarket for quality groceries at great prices.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="product.html">Shop All</a>
+      <a href="#">Deals</a>
+      <a href="checkout.html">My Cart</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact Us</h3>
+      <p>Email: support@hyperstarstore.com</p>
+      <p>Phone: 1-800-HYPER-STAR</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Hyper Star Store. All rights reserved.
+  </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="js/script.js"></script>
+<script>
+  // Cart Data Structure
+  let cart = [
+    { id: 1, name: "Premium Fruit Juice", price: 5.00, originalPrice: 6.50, quantity: 2, image: "https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg", flavor: "Orange" },
+    { id: 2, name: "Potato Chips", price: 2.00, originalPrice: 2.00, quantity: 1, image: "https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg", flavor: "Family Pack" },
+    { id: 3, name: "Snack Pack", price: 3.00, originalPrice: 3.00, quantity: 1, image: "https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg", flavor: "Tropical", maxStock: 3 }
+  ];
+  
+  let savedItems = [
+    { id: 4, name: "Soft Drink", price: 1.50, originalPrice: 1.50, quantity: 1, image: "https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg" }
+  ];
+  
+  let appliedPromo = null;
+  
+  // Initialize cart on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    updateCartDisplay();
+    updateCartCount();
+  });
+  
+  // Update quantity function
+  function updateQuantity(itemId, change) {
+    const item = cart.find(item => item.id === itemId);
+    if (!item) return;
+    
+    let newQuantity = item.quantity + change;
+    
+    // Check max stock limit
+    if (item.maxStock && newQuantity > item.maxStock) {
+      alert(`Only ${item.maxStock} items available in stock`);
+      newQuantity = item.maxStock;
+    }
+    
+    // Minimum quantity is 1
+    if (newQuantity < 1) {
+      if (confirm("Remove this item from cart?")) {
+        removeItem(itemId);
+        return;
+      } else {
+        newQuantity = 1;
+      }
+    }
+    
+    item.quantity = newQuantity;
+    updateItemDisplay(itemId);
+    updateCartDisplay();
+    updateCartCount();
+  }
+  
+  // Remove item from cart
+  function removeItem(itemId) {
+    cart = cart.filter(item => item.id !== itemId);
+    updateCartDisplay();
+    updateCartCount();
+    showNotification("Item removed from cart");
+  }
+  
+  // Move item to wishlist/saved
+  function moveToWishlist(itemId) {
+    const itemIndex = cart.findIndex(item => item.id === itemId);
+    if (itemIndex !== -1) {
+      const item = cart[itemIndex];
+      savedItems.push({...item});
+      cart.splice(itemIndex, 1);
+      updateCartDisplay();
+      updateCartCount();
+      showNotification("Item saved for later");
+    }
+  }
+  
+  // Move saved item back to cart
+  function moveToCart(itemId) {
+    const itemIndex = savedItems.findIndex(item => item.id === itemId);
+    if (itemIndex !== -1) {
+      const item = savedItems[itemIndex];
+      cart.push({...item});
+      savedItems.splice(itemIndex, 1);
+      updateCartDisplay();
+      updateCartCount();
+      showNotification("Item moved to cart");
+    }
+  }
+  
+  // Remove saved item
+  function removeSaved(itemId) {
+    savedItems = savedItems.filter(item => item.id !== itemId);
+    updateCartDisplay();
+  }
+  
+  // Clear entire cart
+  function clearCart() {
+    if (cart.length === 0) {
+      alert("Your cart is already empty!");
+      return;
+    }
+    
+    if (confirm("Are you sure you want to clear your cart?")) {
+      cart = [];
+      updateCartDisplay();
+      updateCartCount();
+      showNotification("Cart cleared");
+    }
+  }
+  
+  // Apply promo code
+  function applyPromoCode() {
+    const promoInput = document.getElementById('promo-code');
+    const promoCode = promoInput.value.trim().toUpperCase();
+    
+    if (!promoCode) {
+      alert("Please enter a promo code");
+      return;
+    }
+    
+    // Check promo codes
+    if (promoCode === 'HYPERSTAR10') {
+      appliedPromo = { code: promoCode, discount: 0.10 }; // 10% discount
+      showNotification("Promo code applied! 10% discount added.");
+      updateCartDisplay();
+      promoInput.value = '';
+    } else if (promoCode === 'FREESHIP') {
+      appliedPromo = { code: promoCode, freeShipping: true };
+      showNotification("Promo code applied! Free shipping added.");
+      updateCartDisplay();
+      promoInput.value = '';
+    } else {
+      alert("Invalid promo code. Try: HYPERSTAR10 or FREESHIP");
+    }
+  }
+  
+  // Remove promo code
+  function removePromoCode() {
+    appliedPromo = null;
+    updateCartDisplay();
+    showNotification("Promo code removed");
+  }
+  
+  // Calculate cart totals
+  function calculateTotals() {
+    let subtotal = 0;
+    let totalItems = 0;
+    
+    cart.forEach(item => {
+      subtotal += item.price * item.quantity;
+      totalItems += item.quantity;
+    });
+    
+    // Calculate shipping (free over $30 or with promo)
+    let shipping = 5.00;
+    if (subtotal >= 30 || (appliedPromo && appliedPromo.freeShipping)) {
+      shipping = 0;
+    }
+    
+    // Calculate discount
+    let discount = 0;
+    if (appliedPromo && appliedPromo.discount) {
+      discount = subtotal * appliedPromo.discount;
+    }
+    
+    // Calculate total
+    const total = subtotal + shipping - discount;
+    
+    return {
+      subtotal: subtotal.toFixed(2),
+      shipping: shipping.toFixed(2),
+      discount: discount.toFixed(2),
+      total: total.toFixed(2),
+      itemCount: totalItems
+    };
+  }
+  
+  // Update item display
+  function updateItemDisplay(itemId) {
+    const item = cart.find(item => item.id === itemId);
+    if (!item) return;
+    
+    const itemElement = document.querySelector(`.cart-item[data-id="${itemId}"]`);
+    if (itemElement) {
+      // Update quantity input
+      const qtyInput = itemElement.querySelector('.qty-input');
+      if (qtyInput) qtyInput.value = item.quantity;
+      
+      // Update item total
+      const totalPriceElement = itemElement.querySelector('.total-price');
+      if (totalPriceElement) {
+        totalPriceElement.textContent = `$${(item.price * item.quantity).toFixed(2)}`;
+      }
+    }
+  }
+  
+  // Update entire cart display
+  function updateCartDisplay() {
+    const totals = calculateTotals();
+    
+    // Update summary
+    document.getElementById('subtotal').textContent = `$${totals.subtotal}`;
+    document.getElementById('shipping').textContent = totals.shipping === '0.00' ? 'FREE' : `$${totals.shipping}`;
+    document.getElementById('discount').textContent = totals.discount === '0.00' ? '$0.00' : `-$${totals.discount}`;
+    document.getElementById('total-amount').textContent = `$${totals.total}`;
+    
+    // Update item count
+    document.getElementById('item-count').textContent = totals.itemCount;
+    
+    // Update cart count in navbar
+    updateCartCount();
+    
+    // Update promo display
+    updatePromoDisplay();
+    
+    // Update saved items display
+    updateSavedItemsDisplay();
+  }
+  
+  // Update cart count in navbar
+  function updateCartCount() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cart-count').textContent = totalItems;
+  }
+  
+  // Update promo display
+  function updatePromoDisplay() {
+    const appliedPromoElement = document.getElementById('applied-promo');
+    const promoTextElement = document.getElementById('promo-text');
+    
+    if (appliedPromo) {
+      let promoText = '';
+      if (appliedPromo.discount) {
+        promoText = `${appliedPromo.code} - ${(appliedPromo.discount * 100)}% off`;
+      } else if (appliedPromo.freeShipping) {
+        promoText = `${appliedPromo.code} - Free Shipping`;
+      }
+      
+      promoTextElement.textContent = promoText;
+      appliedPromoElement.style.display = 'flex';
+    } else {
+      appliedPromoElement.style.display = 'none';
+    }
+  }
+  
+  // Update saved items display
+  function updateSavedItemsDisplay() {
+    const savedItemsSection = document.querySelector('.saved-items');
+    const savedItemsCount = savedItems.length;
+    
+    if (savedItemsCount > 0) {
+      savedItemsSection.style.display = 'block';
+      savedItemsSection.querySelector('h3').innerHTML = `<i class="far fa-heart"></i> Saved for Later (${savedItemsCount} item${savedItemsCount > 1 ? 's' : ''})`;
+    } else {
+      savedItemsSection.style.display = 'none';
+    }
+  }
+  
+  // Proceed to checkout
+  function proceedToCheckout() {
+    if (cart.length === 0) {
+      alert("Your cart is empty. Add some items before checking out!");
+      return;
+    }
+    
+    // In a real app, this would redirect to payment page
+    // For demo, we'll just show a success message
+    alert(`Order confirmed! Total: $${calculateTotals().total}\n\nThank you for shopping with Hyper Star Store!`);
+    
+    // Clear cart after successful checkout
+    cart = [];
+    updateCartDisplay();
+    updateCartCount();
+  }
+  
+  // Show notification
+  function showNotification(message) {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    notification.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #1f4fd8;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+      notification.style.animation = 'slideOut 0.3s ease';
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 300);
+    }, 3000);
+  }
+</script>
+
+<style>
+  /* Add these CSS animations for notifications */
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  @keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+  }
+</style>
+
+</body>
+</html>

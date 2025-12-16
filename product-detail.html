@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit Juice - Hyper Star Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">HyperStar</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product.html">Beverages</a>
+    <a href="#">Snacks</a>
+    <a href="#">Dairy</a>
+    <a href="#">Frozen Foods</a>
+    <a href="#">Household</a>
+    <a href="checkout.html" class="cart-btn">
+      <i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">0</span>
+    </a>
+  </nav>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">Home</a> &gt; 
+    <a href="product.html">Beverages</a> &gt; 
+    <a href="#">Juices</a> &gt; 
+    <span>Fruit Juice</span>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<main class="product-detail-container">
+  <div class="product-detail">
+    <!-- Product Images -->
+    <div class="product-images">
+      <div class="main-image">
+        <img src="https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg" alt="Fruit Juice" id="main-img">
+      </div>
+      <div class="thumbnail-images">
+        <div class="thumbnail active" onclick="changeImage('https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg')">
+          <img src="https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg" alt="Fruit Juice Front">
+        </div>
+        <div class="thumbnail" onclick="changeImage('https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg')">
+          <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg" alt="Fruit Juice Ingredients">
+        </div>
+        <div class="thumbnail" onclick="changeImage('https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg')">
+          <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg" alt="Fruit Juice Nutrition">
+        </div>
+        <div class="thumbnail" onclick="changeImage('https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg')">
+          <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg" alt="Fruit Juice Back">
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-info">
+      <h1>Premium Fruit Juice - 100% Natural</h1>
+      
+      <div class="product-rating">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+          <span class="rating-text">4.5 (1,234 reviews)</span>
+        </div>
+        <div class="product-id">Item #: HSJ-2025-001</div>
+      </div>
+      
+      <div class="product-price">
+        <span class="current-price">$5.00</span>
+        <span class="original-price">$6.50</span>
+        <span class="discount">Save 23%</span>
+      </div>
+      
+      <div class="product-highlights">
+        <h3>Product Highlights:</h3>
+        <ul>
+          <li><i class="fas fa-check"></i> 100% natural with no added sugar</li>
+          <li><i class="fas fa-check"></i> Rich in Vitamin C and antioxidants</li>
+          <li><i class="fas fa-check"></i> No artificial colors or preservatives</li>
+          <li><i class="fas fa-check"></i> Made from freshly squeezed fruits</li>
+          <li><i class="fas fa-check"></i> 1 Liter bottle (4 servings)</li>
+        </ul>
+      </div>
+      
+      <div class="product-options">
+        <div class="option">
+          <label for="quantity">Quantity:</label>
+          <div class="quantity-selector">
+            <button class="qty-btn" onclick="updateQuantity(-1)">-</button>
+            <input type="number" id="quantity" value="1" min="1" max="10">
+            <button class="qty-btn" onclick="updateQuantity(1)">+</button>
+          </div>
+        </div>
+        
+        <div class="option">
+          <label for="flavor">Flavor:</label>
+          <select id="flavor">
+            <option>Orange</option>
+            <option>Apple</option>
+            <option>Mixed Berry</option>
+            <option>Tropical Mix</option>
+            <option>Grape</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="product-actions">
+        <button class="add-to-cart-btn" onclick="addToCartDetail()">
+          <i class="fas fa-cart-plus"></i> Add to Cart
+        </button>
+        <button class="buy-now-btn" onclick="buyNow()">
+          <i class="fas fa-bolt"></i> Buy Now
+        </button>
+        <button class="wishlist-btn" onclick="addToWishlist()">
+          <i class="far fa-heart"></i> Add to Wishlist
+        </button>
+      </div>
+      
+      <div class="delivery-info">
+        <h3><i class="fas fa-shipping-fast"></i> Delivery Information</h3>
+        <p><strong>Free delivery</strong> on orders over $30. Usually arrives in 2-3 business days.</p>
+        <p>In stock - Ready to ship</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Product Description & Details -->
+<section class="product-description">
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-button active" onclick="openTab('description')">Description</button>
+      <button class="tab-button" onclick="openTab('nutrition')">Nutrition Facts</button>
+      <button class="tab-button" onclick="openTab('reviews')">Customer Reviews</button>
+      <button class="tab-button" onclick="openTab('shipping')">Shipping & Returns</button>
+    </div>
+    
+    <div class="tab-content active" id="description">
+      <h2>Product Description</h2>
+      <p>Our Premium Fruit Juice is made from the finest quality fruits, carefully selected and pressed to preserve their natural flavors and nutrients. Each bottle contains 100% pure fruit juice with no added sugar, artificial colors, or preservatives.</p>
+      
+      <h3>Key Features:</h3>
+      <ul>
+        <li><strong>100% Natural:</strong> Only juice from fresh fruits, nothing added</li>
+        <li><strong>Rich in Nutrients:</strong> Excellent source of Vitamin C and antioxidants</li>
+        <li><strong>Fresh Taste:</strong> Cold-pressed to preserve natural flavor</li>
+        <li><strong>Family Favorite:</strong> Perfect for breakfast, lunch boxes, or as a refreshing drink</li>
+        <li><strong>Versatile:</strong> Enjoy on its own or use in smoothies and recipes</li>
+      </ul>
+      
+      <h3>Ingredients:</h3>
+      <p>100% Fruit Juice (Orange, Apple, Pineapple, Mango), Natural Fruit Pulp.</p>
+    </div>
+    
+    <div class="tab-content" id="nutrition">
+      <h2>Nutrition Facts</h2>
+      <table class="nutrition-table">
+        <tr>
+          <th colspan="2">Serving Size: 250ml (1 cup)</th>
+        </tr>
+        <tr>
+          <td>Calories</td>
+          <td>110</td>
+        </tr>
+        <tr>
+          <td>Total Fat</td>
+          <td>0g</td>
+        </tr>
+        <tr>
+          <td>Sodium</td>
+          <td>10mg</td>
+        </tr>
+        <tr>
+          <td>Total Carbohydrate</td>
+          <td>27g</td>
+        </tr>
+        <tr>
+          <td>Sugars</td>
+          <td>24g (Natural)</td>
+        </tr>
+        <tr>
+          <td>Protein</td>
+          <td>1g</td>
+        </tr>
+        <tr>
+          <td>Vitamin C</td>
+          <td>100% DV</td>
+        </tr>
+        <tr>
+          <td>Vitamin A</td>
+          <td>15% DV</td>
+        </tr>
+      </table>
+    </div>
+    
+    <div class="tab-content" id="reviews">
+      <h2>Customer Reviews</h2>
+      <div class="review-summary">
+        <div class="overall-rating">
+          <h3>4.5 <span>/ 5</span></h3>
+          <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+          <p>1,234 ratings</p>
+        </div>
+        <div class="rating-breakdown">
+          <div class="rating-bar">
+            <span>5 stars</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 70%"></div></div>
+            <span>70%</span>
+          </div>
+          <div class="rating-bar">
+            <span>4 stars</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 20%"></div></div>
+            <span>20%</span>
+          </div>
+          <div class="rating-bar">
+            <span>3 stars</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 7%"></div></div>
+            <span>7%</span>
+          </div>
+          <div class="rating-bar">
+            <span>2 stars</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 2%"></div></div>
+            <span>2%</span>
+          </div>
+          <div class="rating-bar">
+            <span>1 star</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 1%"></div></div>
+            <span>1%</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="customer-reviews">
+        <div class="review">
+          <div class="review-header">
+            <div class="reviewer">
+              <strong>John D.</strong>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+            <span class="review-date">May 15, 2025</span>
+          </div>
+          <h4>Best juice I've ever tasted!</h4>
+          <p>This juice is amazing! Tastes fresh and natural, not too sweet. My kids love it and I feel good giving it to them knowing it has no added sugar.</p>
+        </div>
+        
+        <div class="review">
+          <div class="review-header">
+            <div class="reviewer">
+              <strong>Sarah M.</strong>
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+            </div>
+            <span class="review-date">April 28, 2025</span>
+          </div>
+          <h4>Great quality</h4>
+          <p>Love the taste and the fact that it's 100% natural. A bit pricey compared to other brands, but worth it for the quality.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="shipping">
+      <h2>Shipping & Returns</h2>
+      <h3>Shipping Information</h3>
+      <p>We offer free standard shipping on orders over $30. Orders are typically processed within 1-2 business days and delivered within 3-5 business days.</p>
+      
+      <h3>Return Policy</h3>
+      <p>If you're not completely satisfied with your purchase, you can return it within 30 days for a full refund. Items must be unopened and in original packaging.</p>
+      
+      <h3>Contact Us</h3>
+      <p>If you have any questions about this product or your order, please contact our customer service at support@hyperstarstore.com or call 1-800-HYPER-STAR.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Related Products -->
+<section class="related-products">
+  <div class="container">
+    <h2>Customers Also Bought</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Orange Juice">
+        <h3>Orange Juice</h3>
+        <p class="description">Fresh squeezed orange juice, no pulp</p>
+        <p class="price">$4.50</p>
+        <button onclick="window.location.href='product-detail.html'">View Details</button>
+      </div>
+      
+      <div class="product-card">
+        <img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Energy Drink">
+        <h3>Energy Drink</h3>
+        <p class="description">Natural energy boost with vitamins</p>
+        <p class="price">$3.25</p>
+        <button onclick="window.location.href='product-detail.html'">View Details</button>
+      </div>
+      
+      <div class="product-card">
+        <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Apple Juice">
+        <h3>Apple Juice</h3>
+        <p class="description">100% pure apple juice, crisp taste</p>
+        <p class="price">$4.00</p>
+        <button onclick="window.location.href='product-detail.html'">View Details</button>
+      </div>
+      
+      <div class="product-card">
+        <img src="https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Iced Tea">
+        <h3>Iced Tea</h3>
+        <p class="description">Refreshing lemon iced tea</p>
+        <p class="price">$2.75</p>
+        <button onclick="window.location.href='product-detail.html'">View Details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Hyper Star Store</h3>
+      <p>Your trusted online supermarket for quality groceries at great prices.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="product.html">Shop All</a>
+      <a href="#">Deals</a>
+      <a href="checkout.html">My Cart</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact Us</h3>
+      <p>Email: support@hyperstarstore.com</p>
+      <p>Phone: 1-800-HYPER-STAR</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Hyper Star Store. All rights reserved.
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  // Product detail page specific functions
+  function changeImage(src) {
+    document.getElementById('main-img').src = src;
+    
+    // Update active thumbnail
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => thumb.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+  
+  function updateQuantity(change) {
+    const quantityInput = document.getElementById('quantity');
+    let newValue = parseInt(quantityInput.value) + change;
+    if (newValue < 1) newValue = 1;
+    if (newValue > 10) newValue = 10;
+    quantityInput.value = newValue;
+  }
+  
+  function addToCartDetail() {
+    const productName = "Premium Fruit Juice";
+    const price = 5.00;
+    const quantity = parseInt(document.getElementById('quantity').value);
+    const flavor = document.getElementById('flavor').value;
+    
+    // For demo purposes, we'll just update the cart count
+    const cartCount = document.getElementById('cart-count');
+    let currentCount = parseInt(cartCount.textContent) || 0;
+    cartCount.textContent = currentCount + quantity;
+    
+    alert(`Added ${quantity} ${flavor} ${productName}(s) to cart!`);
+    
+    // In a real app, you would call addToCart() function
+    // addToCart(productName + ' (' + flavor + ')', price, quantity);
+  }
+  
+  function buyNow() {
+    addToCartDetail();
+    window.location.href = 'checkout.html';
+  }
+  
+  function addToWishlist() {
+    alert('Product added to wishlist!');
+  }
+  
+  function openTab(tabName) {
+    // Hide all tab contents
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabContents.forEach(tab => tab.classList.remove('active'));
+    
+    // Remove active class from all tab buttons
+    const tabButtons = document.querySelectorAll('.tab-button');
+    tabButtons.forEach(button => button.classList.remove('active'));
+    
+    // Show the selected tab content and activate the button
+    document.getElementById(tabName).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>
